@@ -20,8 +20,8 @@ Route::get('/', function () {
 Route::get('/user', function () {
 return "Hello User"; 
 }); 
-
 // routes/web.php 
+
 Route::get('/form-produk', function () {     return view('form-produk'); 
 }); 
 
@@ -68,4 +68,30 @@ Route::patch('/produk/update-harga', function (Request $request) {
  
     return "Harga produk berhasil diperbarui menjadi <b>Rp$hargaBaru</b> (tanpa mengubah data lain)."; 
 }); 
+
+
+// route produk
+Route::get('/produk/{kategori}/{id}', function ($kategori, $id) {     return "Kategori: <b>$kategori</b> <br> ID Produk: <b>$id</b>"; 
+}); 
+
+
+// route nama setelah diubah
+Route::get('/profil/{mila}', function ($mila) {     return view('profil', ['mila' => $mila]); 
+}); 
+
+
+
+
+// route tugas
+Route::get('/', function () {
+    return view('home');
+});
+
+// route untuk tiket wisata
+Route::get('/tiket/{tempat}/{harga}', function ($tempat, $harga) {
+    return view('tiket', [
+        'tempat' => $tempat,
+        'harga' => $harga
+    ]);
+});
 
